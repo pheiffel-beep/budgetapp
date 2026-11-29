@@ -94,7 +94,10 @@
 
     // --- Périodes ---
     t('Période du mois (début le 1er)', periodeContenant('2026-10-31', 1), { annee: 2026, mois: 10, debut: '2026-10-01', fin: '2026-10-31' });
-    t('Période début le 25 (date le 10/11)', periodeContenant('2026-11-10', 25), { annee: 2026, mois: 10, debut: '2026-10-25', fin: '2026-11-24' });
+    t('Période début le 25 (date le 10/11)', periodeContenant('2026-11-10', 25), { annee: 2026, mois: 11, debut: '2026-10-25', fin: '2026-11-24' });
+    t('Période début le 28 (date le 26/11) = novembre', periodeContenant('2026-11-26', 28), { annee: 2026, mois: 11, debut: '2026-10-28', fin: '2026-11-27' });
+    t('Période début le 28 (date le 29/12) = janvier suivant', periodeContenant('2026-12-29', 28), { annee: 2027, mois: 1, debut: '2026-12-28', fin: '2027-01-27' });
+    t('Période début le 31 en février', periodeContenant('2026-02-28', 31), { annee: 2026, mois: 3, debut: '2026-02-28', fin: '2026-03-30' });
     t('Libellé période début le 25', libellePeriode(periodeContenant('2026-11-10', 25), 25), 'Période du 25/10 au 24/11');
 
     // --- Formats ---

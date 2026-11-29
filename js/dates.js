@@ -26,18 +26,21 @@ function debutDuMois(a, m, jourDebut) {
  * Période budgétaire qui contient la date.
  * Avec jourDebut = 1 : du 1er au dernier jour du mois.
  * Avec jourDebut = 25 : du 25 au 24 du mois suivant.
+ * Une période porte le nom du mois où elle se termine
+ * (du 28/10 au 27/11 = « novembre » : le salaire du 28/10 sert pour novembre).
  */
 export function periodeContenant(iso, jourDebut = 1) {
   let [a, m] = morceaux(iso);
-  if (iso < debutDuMois(a, m, jourDebut)) { m--; if (m < 1) { m = 12; a--; } }
+  if (jourDebut > 1 && iso >= debutDuMois(a, m, jourDebut)) { m++; if (m > 12) { m = 1; a++; } }
   return periodeDuMois(a, m, jourDebut);
 }
 
-/** Période qui commence dans le mois (a, m) */
+/** Période qui se termine dans le mois (a, m) (avec jourDebut = 1 : le mois lui-même) */
 export function periodeDuMois(a, m, jourDebut = 1) {
-  const debut = debutDuMois(a, m, jourDebut);
-  let a2 = a, m2 = m + 1; if (m2 > 12) { m2 = 1; a2++; }
-  const fin = ajouterJours(debutDuMois(a2, m2, jourDebut), -1);
+  if (jourDebut <= 1) return { annee: a, mois: m, debut: dateDe(a, m, 1), fin: dateDe(a, m, joursDansMois(a, m)) };
+  let a0 = a, m0 = m - 1; if (m0 < 1) { m0 = 12; a0--; }
+  const debut = debutDuMois(a0, m0, jourDebut);
+  const fin = ajouterJours(debutDuMois(a, m, jourDebut), -1);
   return { annee: a, mois: m, debut, fin };
 }
 

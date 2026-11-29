@@ -57,8 +57,13 @@ export async function afficher(el) {
     return { p, ...e, futur: p.debut > courante.debut, avantDebut: p.debut < premiere.debut };
   });
   const totalAnnee = parMois.reduce((s, m) => s + m.net, 0);
-  const moisComptes = parMois.filter(m => !m.futur && !m.avantDebut).length;
-  const moyenne = moisComptes ? Math.round(totalAnnee / moisComptes) : 0;
+  // Moyenne sur les mois terminés (le mois en cours, incomplet, la tirerait vers le bas) ;
+  // s'il n'y en a pas encore, on prend le mois en cours.
+  const ecoules = parMois.filter(m => !m.futur && !m.avantDebut);
+  const termines = ecoules.filter(m => m.p.fin < aujourdhui());
+  const baseMoy = termines.length ? termines : ecoules;
+  const moisComptes = baseMoy.length;
+  const moyenne = moisComptes ? Math.round(baseMoy.reduce((s, m) => s + m.net, 0) / moisComptes) : 0;
   const max = Math.max(1, ...parMois.map(m => Math.abs(m.net)));
   const choisi = parMois[etat.mois - 1];
   const liste = virements.filter(o => o.date >= choisi.p.debut && o.date <= choisi.p.fin).sort(triRecent);
