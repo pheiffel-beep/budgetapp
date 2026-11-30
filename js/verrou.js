@@ -162,7 +162,7 @@ function masquerVerrou() {
 
 /** Écran vide, sans pavé : évite que le contenu apparaisse dans le sélecteur d'applications */
 function afficherConfidentialite() {
-  zone().innerHTML = '<div class="verrou-contenu"><div class="verrou-logo"><i data-lucide="lock"></i></div></div>';
+  zone().innerHTML = '<div class="verrou-contenu"><div class="verrou-logo verrou-logo-appli"><img src="icones/icone-192.png" alt="" width="64" height="64"></div></div>';
   zone().hidden = false;
   icones();
 }
@@ -172,7 +172,7 @@ async function afficherVerrou() {
   zone().hidden = false;
   zone().innerHTML = `
     <div class="verrou-contenu">
-      <div class="verrou-logo"><i data-lucide="lock"></i></div>
+      <div class="verrou-logo verrou-logo-appli"><img src="icones/icone-192.png" alt="" width="64" height="64"></div>
       <div id="verrou-pin"></div>
       <button type="button" class="lien" id="verrou-oublie">Code oublié ?</button>
     </div>`;

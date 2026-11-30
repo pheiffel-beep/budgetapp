@@ -67,7 +67,7 @@ export async function afficher(el) {
   const libelleRestant = joursRestants <= 1 ? 'dernier jour' : `encore ${joursRestants} jours`;
 
   el.innerHTML = `
-    <h1>Accueil</h1>
+    <h1 class="titre-logo"><img src="icones/icone-192.png" alt="" class="logo-appli" width="36" height="36"><span>Accueil</span></h1>
 
     ${sansSaisie >= JOURS_RAPPEL_SAISIE ? `
     <section class="carte bandeau-saisie" role="status">

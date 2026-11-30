@@ -635,3 +635,9 @@ button.rep-ligne { width: 100%; border: none; background: none; color: inherit; 
 .ligne-ordre .op-texte { flex: 1; min-width: 0; }
 .ligne-ordre .btn-icone:disabled { opacity: .25; }
 #r-ordre { margin-bottom: .5rem; }
+
+/* Icône de l'appli : en-tête de l'accueil et écran de verrouillage */
+.titre-logo { display: flex; align-items: center; gap: .6rem; }
+.logo-appli { width: 36px; height: 36px; border-radius: 9px; flex: none; }
+.verrou-logo-appli { background: none; overflow: hidden; }
+.verrou-logo-appli img { width: 64px; height: 64px; border-radius: 20px; display: block; }
