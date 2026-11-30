@@ -20,7 +20,7 @@ export async function afficher(el) {
   const listeCats = Object.values(cats).sort((a, b) => b.type.localeCompare(a.type) || a.ordre - b.ordre);
 
   el.innerHTML = `
-    <h1>Historique</h1>
+    <h1 class="titre-logo"><img src="icones/icone-192.png" alt="" class="logo-appli" width="36" height="36"><span>Historique</span></h1>
 
     <div class="nav-mois">
       <button type="button" class="btn-icone" id="h-prec" aria-label="Mois précédent"><i data-lucide="chevron-left"></i></button>

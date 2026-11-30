@@ -41,7 +41,7 @@ export async function afficher(el) {
     : `<span class="${jours >= 30 ? 'a-completer' : 'muet'}">${dateFR(derniere)}${jours === 0 ? ' (aujourd\'hui)' : ` (il y a ${jours} jour${jours > 1 ? 's' : ''})`}</span>`;
 
   el.innerHTML = `
-    <h1>Réglages</h1>
+    <h1 class="titre-logo"><img src="icones/icone-192.png" alt="" class="logo-appli" width="36" height="36"><span>Réglages</span></h1>
 
     <h2>Mes données</h2>
     <section class="carte carte-liste"><ul class="liste">

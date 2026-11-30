@@ -25,7 +25,7 @@ export async function afficher(el) {
 
   if (!lesPoches.length) {
     el.innerHTML = `
-      <h1>Objectif</h1>
+      <h1 class="titre-logo"><img src="icones/icone-192.png" alt="" class="logo-appli" width="36" height="36"><span>Objectif</span></h1>
       <section class="carte carte-or">
         <p>Pour suivre un objectif d'épargne, l'application doit connaître tes comptes d'épargne.</p>
         <p class="muet petit">Crée d'abord tes poches (compte d'épargne, réserve, placements…) avec leur montant actuel.</p>
@@ -37,7 +37,7 @@ export async function afficher(el) {
 
   if (!objectif) {
     el.innerHTML = `
-      <h1>Objectif</h1>
+      <h1 class="titre-logo"><img src="icones/icone-192.png" alt="" class="logo-appli" width="36" height="36"><span>Objectif</span></h1>
       <section class="carte carte-or">
         <p>Une somme d'épargne à atteindre, et où tu en es.</p>
         <p class="muet petit">Un seul objectif, calculé sur le total de tes poches d'épargne.</p>
@@ -90,7 +90,7 @@ export async function afficher(el) {
   }
 
   el.innerHTML = `
-    <h1>${esc(objectif.nom || 'Mon objectif')}</h1>
+    <h1 class="titre-logo"><img src="icones/icone-192.png" alt="" class="logo-appli" width="36" height="36"><span>${esc(objectif.nom || 'Mon objectif')}</span></h1>
 
     <section class="carte carte-or" aria-label="Avancement de l'objectif">
       <div class="muet">Épargne comptée</div>

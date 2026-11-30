@@ -40,7 +40,7 @@ export async function afficher(el) {
   const quotidien = cats.filter(c => !c.technique);
   const fixes = cats.filter(c => c.technique);
   el.innerHTML = `
-    <h1>Budgets</h1>
+    <h1 class="titre-logo"><img src="icones/icone-192.png" alt="" class="logo-appli" width="36" height="36"><span>Budgets</span></h1>
     <p class="muet">${libelleDates(per)}</p>
     <p class="muet petit">Un montant par mois et par catégorie, facultatif. Tu seras prévenu à 80 % puis à 100 %.
       Les charges fixes comptent aussi dans leur catégorie.</p>
