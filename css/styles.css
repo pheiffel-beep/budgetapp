@@ -641,3 +641,18 @@ button.rep-ligne { width: 100%; border: none; background: none; color: inherit; 
 .logo-appli { width: 36px; height: 36px; border-radius: 9px; flex: none; }
 .verrou-logo-appli { background: none; overflow: hidden; }
 .verrou-logo-appli img { width: 64px; height: 64px; border-radius: 20px; display: block; }
+
+/* Carte « Où part mon argent ? » de l'accueil */
+:root, [data-theme="sombre"] { --ou-fond: #3a3158; --ou-bord: var(--accent); --ou-texte: #f2eeff; --ou-texte-2: #c9bfe6; --ou-icone: var(--accent); --ou-creux: rgba(0,0,0,.25); }
+[data-theme="clair"] { --ou-fond: linear-gradient(180deg, #7a5ce0 0%, #5b3cc4 100%); --ou-bord: #4a2aa8; --ou-texte: #ffffff; --ou-texte-2: #e6dcff; --ou-icone: #ffffff; --ou-creux: rgba(255,255,255,.25); }
+.carte-ou { display: block; width: 100%; text-align: left; font: inherit; cursor: pointer; margin: 0 0 1rem;
+  background: var(--ou-fond); border: 1px solid var(--ou-bord); border-radius: 16px; padding: .9rem 1rem; color: var(--ou-texte);
+  box-shadow: var(--carte-relief); }
+.carte-ou:active { transform: scale(.99); }
+.ou-entete { display: flex; align-items: center; gap: .6rem; margin-bottom: .65rem; }
+.ou-entete svg.lucide { width: 20px; height: 20px; color: var(--ou-icone); flex: none; }
+.ou-titre { flex: 1; font-weight: 600; font-size: 1.02rem; }
+.ou-entete strong { font-size: 1rem; }
+.ou-barre { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--ou-creux); margin-bottom: .5rem; }
+.ou-barre > span { display: block; height: 100%; }
+.ou-top { display: block; font-size: .85rem; color: var(--ou-texte-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

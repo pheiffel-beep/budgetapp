@@ -61,6 +61,18 @@ export async function afficher(el) {
   const seuils = { orange: await db.parametre('seuil_orange', SEUILS_RESTE.orange), rouge: await db.parametre('seuil_rouge', SEUILS_RESTE.rouge) };
   const jauge = jaugeReste(toutes, recs, auj, per, seuils);
   const negatif = calc.reste < 0;
+
+  // Aperçu « Où part mon argent ? » : total, barre par catégorie, 3 plus grosses dépenses
+  const repart = Object.entries(depenses)
+    .filter(([, m]) => m > 0)
+    .map(([id, m]) => ({ cat: cats[id] || { nom: 'Sans catégorie', couleur: '#8c95a6' }, m }))
+    .sort((a, b) => b.m - a.m);
+  const totalDep = repart.reduce((s, x) => s + x.m, 0);
+  const apercu = totalDep
+    ? `<span class="ou-barre" aria-hidden="true">${repart.map(x =>
+        `<span style="width:${(x.m * 100 / totalDep).toFixed(1)}%;background:${esc(x.cat.couleur)}"></span>`).join('')}</span>
+       <span class="ou-top">${repart.slice(0, 3).map(x => `${esc(x.cat.nom)} ${eurosArrondis(x.m)}`).join(' · ')}</span>`
+    : '<span class="ou-top">Aucune dépense encodée sur cette période.</span>';
   const ep = epargneNette(toutes, per);
   const v = calc.aVenir;
   const joursRestants = ecartJours(auj, per.fin) + 1;
@@ -134,11 +146,11 @@ export async function afficher(el) {
       ${ref ? `<div class="muet petit">Dernier recalage : ${jjmm(ref.date)} (${euros(ref.solde_centimes)} en banque)</div>` : ''}
     </section>
 
-    <section class="carte carte-liste"><ul class="liste">
-      <li class="ligne-btn"><button type="button" id="a-repartition">
-        <i data-lucide="chart-pie"></i><span>Où part mon argent ?</span>
-        <i data-lucide="chevron-right" class="ligne-val muet"></i></button></li>
-    </ul></section>
+    <button type="button" class="carte-ou" id="a-repartition" aria-label="Où part mon argent ? ${euros(totalDep)} de dépenses sur la période. Toucher pour voir le détail.">
+      <span class="ou-entete"><i data-lucide="chart-pie" aria-hidden="true"></i><span class="ou-titre">Où part mon argent ?</span>
+        <strong>${eurosArrondis(totalDep)}</strong><i data-lucide="chevron-right" aria-hidden="true"></i></span>
+      ${apercu}
+    </button>
 
     ${proches.length ? `
     <h2>Budgets</h2>
