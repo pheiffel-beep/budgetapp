@@ -21,7 +21,7 @@ import { genererRecurrents } from './recurrents.js';
 import { aujourdhui } from './format.js';
 import { chargerPoches } from './poches.js';
 
-export const VERSION = '0.24 — carte « Où part mon argent ? »';
+export const VERSION = '0.24.1 — titre de la carte sur une ligne';
 
 const ECRANS = { accueil, historique, budgets, reglages, recurrents, repartition, categories, journal: journalEcran, fiche, epargne, objectif };
 // Sous-écrans : quel onglet reste allumé

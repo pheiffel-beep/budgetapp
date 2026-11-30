@@ -147,7 +147,7 @@ export async function afficher(el) {
     </section>
 
     <button type="button" class="carte-ou" id="a-repartition" aria-label="Où part mon argent ? ${euros(totalDep)} de dépenses sur la période. Toucher pour voir le détail.">
-      <span class="ou-entete"><i data-lucide="chart-pie" aria-hidden="true"></i><span class="ou-titre">Où part mon argent ?</span>
+      <span class="ou-entete"><i data-lucide="chart-pie" aria-hidden="true"></i><span class="ou-titre">Où part mon argent&nbsp;?</span>
         <strong>${eurosArrondis(totalDep)}</strong><i data-lucide="chevron-right" aria-hidden="true"></i></span>
       ${apercu}
     </button>

@@ -3,7 +3,7 @@
 // cache en secours (hors ligne ou réseau trop lent). Les données de l'appli ne passent
 // jamais par ici : elles restent dans le navigateur de l'appareil.
 // À chaque nouvelle version de l'appli, changer le numéro ci-dessous.
-const VERSION_CACHE = 'budget-v0.24';
+const VERSION_CACHE = 'budget-v0.24.1';
 
 const FICHIERS = [
   './', './index.html', './manifest.webmanifest', './lucide.min.js', './css/styles.css',
