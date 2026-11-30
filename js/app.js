@@ -21,7 +21,7 @@ import { genererRecurrents } from './recurrents.js';
 import { aujourdhui } from './format.js';
 import { chargerPoches } from './poches.js';
 
-export const VERSION = '0.20 — périodes au nom du mois de fin';
+export const VERSION = '0.21 — mode hors ligne et icône';
 
 const ECRANS = { accueil, historique, budgets, reglages, recurrents, repartition, categories, journal: journalEcran, fiche, epargne, objectif };
 // Sous-écrans : quel onglet reste allumé
@@ -87,6 +87,14 @@ async function demarrer() {
 
   await afficher('accueil');
   journal.info('demarrage', `Version ${VERSION}`);
+}
+
+// ---------- Mode hors ligne ----------
+// Le service worker garde l'appli en cache ; sans effet (et sans erreur) si le navigateur ne le permet pas.
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(err => journal.erreur('hors-ligne', err));
+  });
 }
 
 demarrer().catch(err => {
